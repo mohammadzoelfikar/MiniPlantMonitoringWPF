@@ -1,0 +1,40 @@
+﻿<Window x:Class="MiniPlantMonitoringWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MiniPlantMonitoringWPF"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        
+        <TextBlock Text="Mini Plant Monitoring"
+               FontSize="24"
+               Margin="20"/>
+
+        <Button Content="Load Recent Logs"
+                Width="150"
+                Height="40"
+                Margin="20,70,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Click="LoadLogsButton_Click" RenderTransformOrigin="0.536,0.446"/>
+
+        <Button Content="Load Alarm Ranking "
+        Width="150"
+        Height="40"
+        Margin="190,70,0,0"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        Click="LoadAlarmRankingButton_Click"/>
+
+        <DataGrid x:Name="RecentLogsGrid"
+                  AutoGenerateColumns="True"
+                  Margin="20,130,20,20" SelectionChanged="RecentLogsGrid_SelectionChanged"/>
+
+        <DataGrid x:Name="AlarmRankGrid"
+          AutoGenerateColumns="True"
+          Margin="20,250,0,0"/>
+
+    </Grid>
+</Window>
