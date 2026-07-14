@@ -20,25 +20,95 @@ namespace MiniPlantMonitoringWPF
         public MainWindow()
         {
             InitializeComponent();
+            LoadDasboard();
+            LoadRecentLog();
+            LoadAlarmRanking();
+            LoadTemperatureStatistics();
+
         }
 
-        private void LoadLogsButton_Click(Object sender, RoutedEventArgs e)
+        private void LoadDasboard()
         {
-            List<MachineLog> logs =
+            MachineAlarmStatistic mostAlarm =
+                DatabaseHelper.GetMostAlarmMachine();
+
+            MostAlarmText.Text =
+                "Most Alarm: " +
+                mostAlarm.MachineName +
+                " | " +
+                mostAlarm.AlarmCount;
+
+            MachineAlarmStatistic leastAlarm = 
+                DatabaseHelper.GetLeastAlarmMachine();
+
+            LeastAlarmText.Text = 
+                "Least Alarm: " + 
+                leastAlarm.MachineName + 
+                " | " + 
+                leastAlarm.AlarmCount;
+
+            MachineTemperatureStatistic highestTemperature =
+                DatabaseHelper.GetHighestTemperature();
+            HighestTempText.Text =
+                "Highest Temparature: " +
+                highestTemperature.MachineName +
+                " | " +
+                highestTemperature.HighestTemperature;
+
+            MachineTemperatureStatistic LowestTemperature =
+                DatabaseHelper.GetLowTemperature();
+            LowestTempText.Text =
+                "Lowest Temparature: " +
+                LowestTemperature.MachineName +
+                " | " +
+                LowestTemperature.LowestTemperature;
+
+        }
+
+        private void LoadRecentLog()
+        {
+            List<MachineLog> logs = 
                 DatabaseHelper.GetRecentLog();
 
-            MessageBox.Show(logs.Count.ToString());
             RecentLogsGrid.ItemsSource = logs;
         }
 
-        private void LoadAlarmRankingButton_Click(Object sender, RoutedEventArgs e)
+        private void LoadAlarmRanking()
         {
-            List<MachineAlarmStatistic> AlarmRankMachines =
+            List<MachineAlarmStatistic> alarmRankMachines =
                 DatabaseHelper.GetAlarmRankMachine();
 
-            MessageBox.Show(AlarmRankMachines.Count.ToString());
-            AlarmRankGrid.ItemsSource = AlarmRankMachines;
+            AlarmRankGrid.ItemsSource = alarmRankMachines;
         }
+
+        private void LoadTemperatureStatistics()
+        {
+            List<MachineTemperatureStatistic> statistics
+                = DatabaseHelper.GetTemperatureStatistics();
+
+            TemperatureGrid.ItemsSource = statistics;
+        }
+
+
+
+        //private void LoadLogsButton_Click(Object sender, RoutedEventArgs e)
+        //{
+        //    List<MachineLog> logs =
+        //        DatabaseHelper.GetRecentLog();
+
+        //    MessageBox.Show(logs.Count.ToString());
+        //    RecentLogsGrid.ItemsSource = logs;
+        //}
+
+        //private void LoadAlarmRankingButton_Click(Object sender, RoutedEventArgs e)
+        //{
+        //    List<MachineAlarmStatistic> AlarmRankMachines =
+        //        DatabaseHelper.GetAlarmRankMachine();
+
+        //    MessageBox.Show(AlarmRankMachines.Count.ToString());
+        //    AlarmRankGrid.ItemsSource = AlarmRankMachines;
+        //}
+
 
         private void RecentLogsGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

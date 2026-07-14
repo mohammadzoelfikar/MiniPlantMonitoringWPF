@@ -4,10 +4,10 @@ public class MachineTemperatureStatistic
 {
     //objects
 
-    public string MachineName = "";
-    public int HighestTemperature;
-    public int AverageTemperature;
-    public int LowestTemperature;
+    public string MachineName { get; set; } = "";
+    public int HighestTemperature { get; set; }
+    public int AverageTemperature { get; set; }
+    public int LowestTemperature { get; set; }
 
 
     //MachineLog.cs exists because each row 

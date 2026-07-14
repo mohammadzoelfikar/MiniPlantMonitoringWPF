@@ -349,6 +349,45 @@ public static class DatabaseHelper
         }
         return LowTemperature;
     }
+
+    public static MachineTemperatureStatistic GetHighestTemperature()
+    {
+        MachineTemperatureStatistic HighTemperature =
+            new MachineTemperatureStatistic();
+
+        string connectionString =
+            @"Server=localhost;
+              Database=MiniPlantMonitoring;
+              Integrated Security=True;
+              TrustServerCertificate=True";
+
+        using SqlConnection Connection =
+            new SqlConnection(connectionString);
+        Connection.Open();
+
+        string query =
+            @"SELECT TOP 1
+                MachineName,
+                MAX(Temperature) as HighestTemperature
+                FROM MachineLog
+                GROUP BY MachineName
+                ORDER BY HighestTemperature DESC";
+
+        using SqlCommand command =
+            new SqlCommand(query, Connection);
+        using SqlDataReader reader =
+            command.ExecuteReader();
+
+        while (reader.Read())
+        {
+            HighTemperature.MachineName =
+                    reader["MachineName"].ToString() ?? "";
+            HighTemperature.HighestTemperature =
+                    Convert.ToInt32(reader["HighestTemperature"]);
+        }
+        return HighTemperature;
+    }
+
     public static List<MachineAlarmStatistic> GetAlarmRankMachine()
     {
         List<MachineAlarmStatistic> AlarmRankMachines = 
@@ -391,8 +430,54 @@ public static class DatabaseHelper
             AlarmRankMachines.Add(AlarmRankMachine);
         }
         return AlarmRankMachines;
+    }
 
+    public static List<MachineTemperatureStatistic> GetTemperatureStatistics()
+    {
+        List<MachineTemperatureStatistic> statistics = 
+            new List<MachineTemperatureStatistic>();
 
+        string connectionString =
+        @"Server=localhost;
+        Database=MiniPlantMonitoring;
+        Integrated Security=True;
+        TrustServerCertificate=True;";
+
+        using SqlConnection connection =
+        new SqlConnection(connectionString);
+        connection.Open();
+
+        string query =
+       @"SELECT
+	    MachineName,
+	    MAX(Temperature) as HighestTemperature,
+        AVG(Temperature) as AverageTemperature,
+        MIN(Temperature) as LowestTemperature
+        FROM MachineLog 
+        GROUP BY MachineName
+        ORDER BY MachineName";
+
+        using SqlCommand command =
+                new SqlCommand(query, connection);
+
+        using SqlDataReader reader =
+          command.ExecuteReader();
+
+        while (reader.Read())
+        {
+            MachineTemperatureStatistic statistic =
+                new MachineTemperatureStatistic();
+            statistic.MachineName =
+                reader["MachineName"].ToString() ?? "";
+            statistic.HighestTemperature =
+                Convert.ToInt32(reader["HighestTemperature"]);
+            statistic.AverageTemperature =
+                Convert.ToInt32(reader["AverageTemperature"]);
+            statistic.LowestTemperature =
+                Convert.ToInt32(reader["LowestTemperature"]);
+            statistics.Add(statistic);
+        }
+        return statistics;
     }
 
 }

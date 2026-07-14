@@ -12,8 +12,8 @@
                FontSize="24"
                Margin="20"/>
 
-        <Button Content="Load Recent Logs"
-                Width="150"
+        <!--<Button Content="Load Recent Logs"-->
+                <!--Width="150"
                 Height="40"
                 Margin="20,70,0,0"
                 HorizontalAlignment="Left"
@@ -26,15 +26,31 @@
         Margin="190,70,0,0"
         HorizontalAlignment="Left"
         VerticalAlignment="Top"
-        Click="LoadAlarmRankingButton_Click"/>
+        Click="LoadAlarmRankingButton_Click"/>-->
+
+        <TextBlock x:Name="MostAlarmText"
+                   Margin="400,20,0,0"/>
+        
+        <TextBlock x:Name="LeastAlarmText"
+                   Margin="400,50,0,0"/>
+        
+        <TextBlock x:Name="HighestTempText"
+                   Margin="400,80,0,0"/>
+
+        <TextBlock x:Name="LowestTempText"
+                   Margin="400,110,0,0"/>
+
+        <DataGrid x:Name="TemperatureGrid"
+                  AutoGenerateColumns="True"
+                  Margin="20,150,150,0"/>
 
         <DataGrid x:Name="RecentLogsGrid"
-                  AutoGenerateColumns="True"
-                  Margin="20,130,20,20" SelectionChanged="RecentLogsGrid_SelectionChanged"/>
-
+          AutoGenerateColumns="True"
+          Margin="20,300,150,0"/>
+        
         <DataGrid x:Name="AlarmRankGrid"
           AutoGenerateColumns="True"
-          Margin="20,250,0,0"/>
+          Margin="20,500,150,0"/>
 
     </Grid>
 </Window>
