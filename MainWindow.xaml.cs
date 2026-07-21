@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 
 namespace MiniPlantMonitoringWPF
@@ -17,13 +18,52 @@ namespace MiniPlantMonitoringWPF
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        private DispatcherTimer refreshTimer;
         public MainWindow()
         {
             InitializeComponent();
+            //LoadDasboard();
+            //LoadRecentLog();
+            //LoadAlarmRanking();
+            //LoadTemperatureStatistics();
+            RefreshDashboard();
+            refreshTimer =
+                new DispatcherTimer();
+
+            refreshTimer.Interval =
+                TimeSpan.FromMinutes(2);
+
+            refreshTimer.Tick += RefreshTimer_Tick;
+            refreshTimer.Start();
+        }
+
+        private void RefreshTimer_Tick(object? sender, EventArgs e)
+        {
+            RefreshDashboard();
+        }
+
+        private void RefreshDashboard()
+        {
             LoadDasboard();
             LoadRecentLog();
             LoadAlarmRanking();
             LoadTemperatureStatistics();
+            LoadCurrentStatus();
+
+            LastRefreshText.Text =
+                "Last Refresh: " +
+                DateTime.Now.ToString();
+        }
+
+        private void RefreshDashbroadButton_Click(Object sender, RoutedEventArgs e)
+        {
+
+            RefreshDashboard();
+            //LoadDasboard();
+            //LoadRecentLog();
+            //LoadAlarmRanking();
+            //LoadTemperatureStatistics();
 
         }
 
@@ -32,7 +72,7 @@ namespace MiniPlantMonitoringWPF
             MachineAlarmStatistic mostAlarm =
                 DatabaseHelper.GetMostAlarmMachine();
 
-            MostAlarmText.Text =
+            MostAlarmValueText.Text =
                 "Most Alarm: " +
                 mostAlarm.MachineName +
                 " | " +
@@ -42,7 +82,7 @@ namespace MiniPlantMonitoringWPF
                 DatabaseHelper.GetLeastAlarmMachine();
 
             LeastAlarmText.Text = 
-                "Least Alarm: " + 
+                "Least Alarm: " +
                 leastAlarm.MachineName + 
                 " | " + 
                 leastAlarm.AlarmCount;
@@ -50,15 +90,15 @@ namespace MiniPlantMonitoringWPF
             MachineTemperatureStatistic highestTemperature =
                 DatabaseHelper.GetHighestTemperature();
             HighestTempText.Text =
-                "Highest Temparature: " +
-                highestTemperature.MachineName +
+               "Highest Temperature: " +
+               highestTemperature.MachineName +
                 " | " +
                 highestTemperature.HighestTemperature;
 
             MachineTemperatureStatistic LowestTemperature =
                 DatabaseHelper.GetLowTemperature();
             LowestTempText.Text =
-                "Lowest Temparature: " +
+                "Highest Temperature: " + 
                 LowestTemperature.MachineName +
                 " | " +
                 LowestTemperature.LowestTemperature;
@@ -87,6 +127,34 @@ namespace MiniPlantMonitoringWPF
                 = DatabaseHelper.GetTemperatureStatistics();
 
             TemperatureGrid.ItemsSource = statistics;
+        }
+
+        private void LoadCurrentStatus()
+        {
+            List<MachineCurrentStatus> Current =
+                DatabaseHelper.GetMachineStatus();
+            CurrentStatusGrid.ItemsSource = Current;
+
+            int activeAlarms =
+                Current.Count(x => x.Status == "ALARM");
+
+            if (activeAlarms == 0)
+            {
+                PlantStatusText.Text = "NORMAL";
+                PlantStatusText.Foreground = Brushes.Green;
+            }
+            else if (activeAlarms <= 2)
+            {
+                PlantStatusText.Text = "WARNING";
+                PlantStatusText.Foreground = Brushes.Orange;
+            }
+            else
+            {
+                PlantStatusText.Text = "CRITICAL";
+                PlantStatusText.Foreground = Brushes.Red;
+            }
+            //PlantStatusText.Text = "NORMAL";
+
         }
 
 

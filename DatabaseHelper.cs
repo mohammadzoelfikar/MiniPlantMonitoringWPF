@@ -480,4 +480,57 @@ public static class DatabaseHelper
         return statistics;
     }
 
+    public static List<MachineCurrentStatus> GetMachineStatus()
+    {
+        List<MachineCurrentStatus> Current =
+            new List<MachineCurrentStatus>();
+
+        string connectionString =
+        @"Server=localhost;
+        Database=MiniPlantMonitoring;
+        Integrated Security=True;
+        TrustServerCertificate=True;";
+
+        using SqlConnection connection =
+        new SqlConnection(connectionString);
+        connection.Open();
+
+        string query =
+       @"SELECT m1.MachineName,
+        m1.Temperature
+        FROM MachineLog m1
+        INNER JOIN
+        (
+        SELECT MachineName,
+           MAX(LogTime) AS LatestLogTime
+            FROM MachineLog
+            GROUP BY MachineName
+        ) m2
+        ON m1.MachineName = m2.MachineName
+        AND m1.LogTime = m2.LatestLogTime";
+
+        using SqlCommand command =
+                new SqlCommand(query, connection);
+
+        using SqlDataReader reader =
+          command.ExecuteReader();
+
+        while (reader.Read())
+        {
+            MachineCurrentStatus Currents =
+                new MachineCurrentStatus();
+            Currents.MachineName =
+                reader["MachineName"].ToString() ?? "";
+            Currents.Temperature =
+                Convert.ToInt32(reader["Temperature"]);
+            Currents.Status =
+                Currents.Temperature > 1000
+                ? "ALARM"
+                : "NORMAL";
+
+            Current.Add(Currents);
+        }
+        return Current;
+    }
+
 }

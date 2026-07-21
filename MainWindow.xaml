@@ -6,51 +6,157 @@
         xmlns:local="clr-namespace:MiniPlantMonitoringWPF"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+    
+    
     <Grid>
-        
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Title -->
+            <RowDefinition Height="Auto"/>
+            <!-- Summary Row 1 -->
+            <RowDefinition Height="Auto"/>
+            <!-- Summary Row 2 -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <!-- Summary Row 2 -->
+            <RowDefinition Height="Auto"/>
+            <!-- Grid Headers -->
+            <RowDefinition Height="Auto"/>
+            <!-- Temp + Alarm Grids -->
+            <RowDefinition Height="*"/>
+            <!-- Recent Logs Header -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <!-- Recent Logs Grid -->
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <TextBlock Text="PLANT STATUS"
+           Grid.Row="0"
+           Grid.Column="0"
+           FontSize="16"
+           FontWeight="Bold"/>
+
+        <TextBlock x:Name="PlantStatusText"
+           Grid.Row="0"
+           Grid.Column="0"
+           Margin="0,25,0,0"
+           FontSize="20"
+           FontWeight="Bold"/>
+
         <TextBlock Text="Mini Plant Monitoring"
-               FontSize="24"
-               Margin="20"/>
+           FontSize="24"
+           Grid.Row="0"
+           Grid.ColumnSpan="2"
+           HorizontalAlignment="Center"/>
 
-        <!--<Button Content="Load Recent Logs"-->
-                <!--Width="150"
-                Height="40"
-                Margin="20,70,0,0"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top"
-                Click="LoadLogsButton_Click" RenderTransformOrigin="0.536,0.446"/>
+        <Button Content="Refresh Dashboard"
+                Grid.Row="0"
+                Grid.Column="1"
+                Width="150"
+                Height="35"
+                HorizontalAlignment="Right"
+                Click="RefreshDashbroadButton_Click"/>
 
-        <Button Content="Load Alarm Ranking "
-        Width="150"
-        Height="40"
-        Margin="190,70,0,0"
-        HorizontalAlignment="Left"
-        VerticalAlignment="Top"
-        Click="LoadAlarmRankingButton_Click"/>-->
+        <TextBlock x:Name="LastRefreshText"
+            FontSize="12"
+            Grid.Row="0"
+            Grid.Column="2"
+           HorizontalAlignment="Center"/>
+        
 
-        <TextBlock x:Name="MostAlarmText"
-                   Margin="400,20,0,0"/>
+
+        <TextBlock x:Name="MostAlarmValueText"
+                   Grid.Row="1"
+                   Grid.Column="0"
+                   FontSize="20"
+                   FontWeight="Bold"/>
+
+        <!--<TextBlock Text="Least Alarm"
+           Grid.Row="1"
+           Grid.Column="2"
+           FontSize="18"--><!--
+           FontWeight="Bold"/>-->
         
         <TextBlock x:Name="LeastAlarmText"
-                   Margin="400,50,0,0"/>
-        
+                   Grid.Row="1"
+                   Grid.Column="2"
+                   FontSize="20"
+                   FontWeight="Bold"/>
+
+
         <TextBlock x:Name="HighestTempText"
-                   Margin="400,80,0,0"/>
+           Grid.Row="2"
+           Grid.Column="0"
+           FontSize="18"
+           FontWeight="Bold"/>
+
+        <!--<TextBlock x:Name="HighestTempText"
+                   Grid.Row="2"
+                   Grid.Column ="1"
+                   FontSize="18"
+                   FontWeight="Bold"/>-->
 
         <TextBlock x:Name="LowestTempText"
-                   Margin="400,110,0,0"/>
+                   Grid.Row="2"
+                   Grid.Column="1"
+                   FontSize="18"
+                   FontWeight="Bold"/>
+
+        <!--<TextBlock x:Name="LowestTempText"
+                   Grid.Row="3"
+                   Grid.Column ="1"
+                   FontSize="18"
+                   FontWeight="Bold"/>-->
+        <TextBlock Text="Temperature Statistics"
+           Grid.Row="4"
+           Grid.Column="0"
+           FontSize="16"
+           FontWeight="Bold" Margin="0,4,0,148" Grid.RowSpan="2"/>
+
+        <TextBlock Text="Alarm Ranking"
+           Grid.Row="4"
+           Grid.Column="1"
+           FontSize="16"
+           FontWeight="Bold"/>
 
         <DataGrid x:Name="TemperatureGrid"
-                  AutoGenerateColumns="True"
-                  Margin="20,150,150,0"/>
+                  Height="150"
+                  Grid.Row="5"
+                  Grid.Column ="0"/>
+
+        <DataGrid x:Name="AlarmRankGrid"
+          Height="150"
+          Grid.Row="5"
+          Grid.Column ="1"/>
+
+
+        <TextBlock Text="Recent Logs"
+           Grid.Row="6"
+           Grid.Column="0"
+           FontSize="16"
+           FontWeight="Bold"/>
+
+        <TextBlock Text="Current Machine Status"
+           Grid.Row="6"
+           Grid.Column="1"
+           FontSize="16"
+           FontWeight="Bold"/>
 
         <DataGrid x:Name="RecentLogsGrid"
-          AutoGenerateColumns="True"
-          Margin="20,300,150,0"/>
-        
-        <DataGrid x:Name="AlarmRankGrid"
-          AutoGenerateColumns="True"
-          Margin="20,500,150,0"/>
+          Grid.Row="7"
+          Grid.Column="0"/>
+
+
+        <DataGrid x:Name="CurrentStatusGrid"
+                  Grid.Row="7"
+                  Grid.Column="1"/>
 
     </Grid>
 </Window>
