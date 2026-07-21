@@ -58,12 +58,33 @@ namespace MiniPlantMonitoringWPF
 
         private void RefreshDashbroadButton_Click(Object sender, RoutedEventArgs e)
         {
-
             RefreshDashboard();
-            //LoadDasboard();
-            //LoadRecentLog();
-            //LoadAlarmRanking();
-            //LoadTemperatureStatistics();
+            //MachineDetailWindow window =
+            //    new MachineDetailWindow(
+            //        "HRP-003",
+            //        1250,
+            //        "ALARM");
+
+            //window.Show();
+        }
+
+        private void CurrentStatusGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            //MachineCurrentStatus selectedMachine = (MachineCurrentStatus)CurrentStatusGrid.SelectedItem;
+
+            if (CurrentStatusGrid.SelectedItem
+                is MachineCurrentStatus selectedMachine)
+            {
+                MachineDetailWindow window =
+                    new MachineDetailWindow(
+                        selectedMachine.MachineName,
+                        selectedMachine.Temperature,
+                        selectedMachine.Status
+                        );
+                window.Show();
+
+            }
+            //MessageBox.Show("Detected");
 
         }
 
