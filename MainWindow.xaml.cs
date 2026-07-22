@@ -45,15 +45,40 @@ namespace MiniPlantMonitoringWPF
 
         private void RefreshDashboard()
         {
-            LoadDasboard();
+            LoadCurrentStatus();
             LoadRecentLog();
             LoadAlarmRanking();
             LoadTemperatureStatistics();
-            LoadCurrentStatus();
 
-            LastRefreshText.Text =
+            LatestRefreshText.Text =
                 "Last Refresh: " +
-                DateTime.Now.ToString();
+                DateTime.Now.ToString("HH:mm:ss");
+        }
+
+        private void LoadCurrentStatus()
+        {
+            List<MachineCurrentStatus> current =
+                DatabaseHelper.GetMachineStatus();
+
+            CurrentStatusGrid.ItemsSource = current;
+
+            int activeAlarms =
+                current.Count(x => x.Status == "ALARM");
+
+            ActiveAlarmText.Text = 
+                activeAlarms.ToString();
+
+            MachineTemperatureStatistic HighestTemp = 
+                DatabaseHelper.GetHighestTemperature();
+
+            DashboardHighestTempText.Text = 
+                HighestTemp.HighestTemperature + " °C";
+
+            int runningMachines = 
+                current.Count(x => x.Status == "NORMAL");
+
+            DashBoardRunningMachine.Text =
+                runningMachines.ToString();
         }
 
         private void RefreshDashbroadButton_Click(Object sender, RoutedEventArgs e)
@@ -88,43 +113,43 @@ namespace MiniPlantMonitoringWPF
 
         }
 
-        private void LoadDasboard()
-        {
-            MachineAlarmStatistic mostAlarm =
-                DatabaseHelper.GetMostAlarmMachine();
+        //private void LoadDasboard()
+        //{
+        //    MachineAlarmStatistic mostAlarm =
+        //        DatabaseHelper.GetMostAlarmMachine();
 
-            MostAlarmValueText.Text =
-                "Most Alarm: " +
-                mostAlarm.MachineName +
-                " | " +
-                mostAlarm.AlarmCount;
+        //    MostAlarmValueText.Text =
+        //        "Most Alarm: " +
+        //        mostAlarm.MachineName +
+        //        " | " +
+        //        mostAlarm.AlarmCount;
 
-            MachineAlarmStatistic leastAlarm = 
-                DatabaseHelper.GetLeastAlarmMachine();
+        //    MachineAlarmStatistic leastAlarm = 
+        //        DatabaseHelper.GetLeastAlarmMachine();
 
-            LeastAlarmText.Text = 
-                "Least Alarm: " +
-                leastAlarm.MachineName + 
-                " | " + 
-                leastAlarm.AlarmCount;
+        //    LeastAlarmText.Text = 
+        //        "Least Alarm: " +
+        //        leastAlarm.MachineName + 
+        //        " | " + 
+        //        leastAlarm.AlarmCount;
 
-            MachineTemperatureStatistic highestTemperature =
-                DatabaseHelper.GetHighestTemperature();
-            HighestTempText.Text =
-               "Highest Temperature: " +
-               highestTemperature.MachineName +
-                " | " +
-                highestTemperature.HighestTemperature;
+        //    MachineTemperatureStatistic highestTemperature =
+        //        DatabaseHelper.GetHighestTemperature();
+        //    HighestTempText.Text =
+        //       "Highest Temperature: " +
+        //       highestTemperature.MachineName +
+        //        " | " +
+        //        highestTemperature.HighestTemperature;
 
-            MachineTemperatureStatistic LowestTemperature =
-                DatabaseHelper.GetLowTemperature();
-            LowestTempText.Text =
-                "Highest Temperature: " + 
-                LowestTemperature.MachineName +
-                " | " +
-                LowestTemperature.LowestTemperature;
+        //    MachineTemperatureStatistic LowestTemperature =
+        //        DatabaseHelper.GetLowTemperature();
+        //    LowestTempText.Text =
+        //        "Highest Temperature: " + 
+        //        LowestTemperature.MachineName +
+        //        " | " +
+        //        LowestTemperature.LowestTemperature;
 
-        }
+        //}
 
         private void LoadRecentLog()
         {
@@ -150,33 +175,33 @@ namespace MiniPlantMonitoringWPF
             TemperatureGrid.ItemsSource = statistics;
         }
 
-        private void LoadCurrentStatus()
-        {
-            List<MachineCurrentStatus> Current =
-                DatabaseHelper.GetMachineStatus();
-            CurrentStatusGrid.ItemsSource = Current;
+        //private void LoadCurrentStatus()
+        //{
+        //    List<MachineCurrentStatus> Current =
+        //        DatabaseHelper.GetMachineStatus();
+        //    CurrentStatusGrid.ItemsSource = Current;
 
-            int activeAlarms =
-                Current.Count(x => x.Status == "ALARM");
+        //    int activeAlarms =
+        //        Current.Count(x => x.Status == "ALARM");
 
-            if (activeAlarms == 0)
-            {
-                PlantStatusText.Text = "NORMAL";
-                PlantStatusText.Foreground = Brushes.Green;
-            }
-            else if (activeAlarms <= 2)
-            {
-                PlantStatusText.Text = "WARNING";
-                PlantStatusText.Foreground = Brushes.Orange;
-            }
-            else
-            {
-                PlantStatusText.Text = "CRITICAL";
-                PlantStatusText.Foreground = Brushes.Red;
-            }
-            //PlantStatusText.Text = "NORMAL";
+        //    if (activeAlarms == 0)
+        //    {
+        //        PlantStatusText.Text = "NORMAL";
+        //        PlantStatusText.Foreground = Brushes.Green;
+        //    }
+        //    else if (activeAlarms <= 2)
+        //    {
+        //        PlantStatusText.Text = "WARNING";
+        //        PlantStatusText.Foreground = Brushes.Orange;
+        //    }
+        //    else
+        //    {
+        //        PlantStatusText.Text = "CRITICAL";
+        //        PlantStatusText.Foreground = Brushes.Red;
+        //    }
+        //    //PlantStatusText.Text = "NORMAL";
 
-        }
+        //}
 
 
 

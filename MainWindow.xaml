@@ -11,24 +11,31 @@
     <Grid>
 
         <Grid.RowDefinitions>
+
             <RowDefinition Height="Auto"/>
-            <!-- Title -->
+            <!-- Header -->
+
             <RowDefinition Height="Auto"/>
-            <!-- Summary Row 1 -->
+            <!-- KPI Cards -->
+
             <RowDefinition Height="Auto"/>
-            <!-- Summary Row 2 -->
+            <!-- Status Header -->
+
+            <RowDefinition Height="200"/>
+            <!-- Status Grid -->
+
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <!-- Summary Row 2 -->
-            <RowDefinition Height="Auto"/>
-            <!-- Grid Headers -->
-            <RowDefinition Height="Auto"/>
-            <!-- Temp + Alarm Grids -->
-            <RowDefinition Height="*"/>
             <!-- Recent Logs Header -->
+
+            <RowDefinition Height="200"/>
+            <!-- Recent Logs -->
+
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <!-- Recent Logs Grid -->
+            <!-- Statistics Header -->
+
+            <RowDefinition Height="*"/>
+            <!-- Statistics -->
+
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
@@ -36,127 +43,102 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-
-        <TextBlock Text="PLANT STATUS"
-           Grid.Row="0"
-           Grid.Column="0"
-           FontSize="16"
-           FontWeight="Bold"/>
-
-        <TextBlock x:Name="PlantStatusText"
-           Grid.Row="0"
-           Grid.Column="0"
-           Margin="0,25,0,0"
-           FontSize="20"
-           FontWeight="Bold"/>
-
-        <TextBlock Text="Mini Plant Monitoring"
-           FontSize="24"
-           Grid.Row="0"
-           Grid.ColumnSpan="2"
-           HorizontalAlignment="Center"/>
-
         <Button Content="Refresh Dashboard"
-                Grid.Row="0"
-                Grid.Column="1"
-                Width="150"
-                Height="35"
-                HorizontalAlignment="Right"
-                Click="RefreshDashbroadButton_Click"/>
+               Grid.Row="0"
+               Grid.Column="1"
+               Width="150"
+               Height="35"
+               HorizontalAlignment="Right"
+               Click="RefreshDashbroadButton_Click"/>
 
-        <TextBlock x:Name="LastRefreshText"
-            FontSize="12"
-            Grid.Row="0"
-            Grid.Column="2"
-           HorizontalAlignment="Center"/>
-        
-
-
-        <TextBlock x:Name="MostAlarmValueText"
-                   Grid.Row="1"
-                   Grid.Column="0"
-                   FontSize="20"
-                   FontWeight="Bold"/>
-
-        <!--<TextBlock Text="Least Alarm"
-           Grid.Row="1"
-           Grid.Column="2"
-           FontSize="18"--><!--
-           FontWeight="Bold"/>-->
-        
-        <TextBlock x:Name="LeastAlarmText"
-                   Grid.Row="1"
-                   Grid.Column="2"
-                   FontSize="20"
-                   FontWeight="Bold"/>
-
-
-        <TextBlock x:Name="HighestTempText"
-           Grid.Row="2"
-           Grid.Column="0"
-           FontSize="18"
-           FontWeight="Bold"/>
-
-        <!--<TextBlock x:Name="HighestTempText"
-                   Grid.Row="2"
-                   Grid.Column ="1"
-                   FontSize="18"
-                   FontWeight="Bold"/>-->
-
-        <TextBlock x:Name="LowestTempText"
-                   Grid.Row="2"
-                   Grid.Column="1"
-                   FontSize="18"
-                   FontWeight="Bold"/>
-
-        <!--<TextBlock x:Name="LowestTempText"
-                   Grid.Row="3"
-                   Grid.Column ="1"
-                   FontSize="18"
-                   FontWeight="Bold"/>-->
-        <TextBlock Text="Temperature Statistics"
-           Grid.Row="4"
-           Grid.Column="0"
-           FontSize="16"
-           FontWeight="Bold" Margin="0,4,0,148" Grid.RowSpan="2"/>
-
-        <TextBlock Text="Alarm Ranking"
-           Grid.Row="4"
+        <TextBlock x:Name="LatestRefreshText"
+           FontSize="12"
+           Grid.Row="0"
            Grid.Column="1"
-           FontSize="16"
-           FontWeight="Bold"/>
-
-        <DataGrid x:Name="TemperatureGrid"
-                  Height="150"
-                  Grid.Row="5"
-                  Grid.Column ="0"/>
-
-        <DataGrid x:Name="AlarmRankGrid"
-          Height="150"
-          Grid.Row="5"
-          Grid.Column ="1"/>
+          HorizontalAlignment="Center"/>
 
 
-        <TextBlock Text="Recent Logs"
-           Grid.Row="6"
-           Grid.Column="0"
-           FontSize="16"
-           FontWeight="Bold"/>
 
+        <!-- Title -->
+        <TextBlock Text="Mini Plant Monitoring"
+                    FontSize="24"
+                    Grid.Row="0"
+                    Grid.ColumnSpan="2"
+                    HorizontalAlignment="Center"/>
+
+        <!-- Layer 1 Start -->
+        <StackPanel Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+            <Border Background="IndianRed"
+                        CornerRadius="10"
+                        Padding="15"
+                        Margin="10">
+
+                <StackPanel>
+                    <TextBlock Text="ACTIVE ALARMS"
+                           Foreground="White"
+                           FontWeight="Bold"/>
+                    
+                    <TextBlock x:Name="ActiveAlarmText"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="DarkOrange"
+                    CornerRadius="10"
+                    Padding="15"
+                    Margin="10">
+                <StackPanel>
+                    <TextBlock Text="HIGHEST TEMP"
+                                   Foreground="White"
+                                   FontWeight="Bold"/>
+                    
+                    <TextBlock x:Name="DashboardHighestTempText"
+                                   Foreground="White"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                               TextAlignment="Center"/>
+                    
+                </StackPanel>
+            </Border>
+            
+            <Border Background="Olive"
+                    CornerRadius="10"
+                    Padding="15"
+                     Margin="10">
+                
+                <StackPanel>
+                    
+                    <TextBlock Text="Normal Machine"
+                        Foreground="White"
+                        FontWeight="Bold"/>
+                    
+                    <TextBlock x:Name="DashBoardRunningMachine"
+                        Foreground="White"
+                        FontSize="32"
+                        FontWeight="Bold"
+                               TextAlignment="Center"/>
+                    
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        <!-- Layer 1 End -->
+
+        <!-- Layer 2 Start -->
         <TextBlock Text="Current Machine Status"
-           Grid.Row="6"
-           Grid.Column="1"
+           Grid.Row="2"
+           Grid.ColumnSpan="2"
            FontSize="16"
            FontWeight="Bold"/>
 
-        <DataGrid x:Name="RecentLogsGrid"
-          Grid.Row="7"
-          Grid.Column="0"/>
-        
-        
         <DataGrid x:Name="CurrentStatusGrid"
-          Grid.Row="7"
-          Grid.Column="1"
+          Grid.Row="3"
+          Grid.Column="0"
           MouseDoubleClick="CurrentStatusGrid_MouseDoubleClick"
           IsReadOnly="True">
 
@@ -174,6 +156,12 @@
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding Status}"
+                                     Value="WARNING">
+                            <Setter Property="Background"
+                                    Value="Khaki"/>
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding Status}"
                              Value="NORMAL">
 
                             <Setter Property="Background"
@@ -187,5 +175,54 @@
             </DataGrid.RowStyle>
 
         </DataGrid>
+        <!-- Layer 2 End -->
+
+        <!--<TextBlock Text="PLANT STATUS"
+           Grid.Row="0"
+           Grid.Column="0"
+           FontSize="16"
+           FontWeight="Bold"/>
+
+        <TextBlock x:Name="PlantStatusText"
+           Grid.Row="0"
+           Grid.Column="0"
+           Margin="0,25,0,0"
+           FontSize="20"
+           FontWeight="Bold"/>-->
+
+        <TextBlock Text="Alarm Ranking"
+           Grid.Row="4"
+           Grid.Column="1"
+           FontSize="16"
+           FontWeight="Bold"/>
+
+
+
+        <TextBlock Text="Temperature Stats"
+                   Grid.Row="4"
+                   Grid.Column="0"
+                   FontSize="16"
+                   FontWeight="Bold"/>
+        
+        <DataGrid x:Name="TemperatureGrid"
+                  Height="150"
+                  Grid.Row="5"
+                  Grid.Column ="0"/>
+
+        <DataGrid x:Name="AlarmRankGrid"
+          Height="150"
+          Grid.Row="5"
+          Grid.Column ="1"/>
+
+
+        <TextBlock Text="Recent Logs"
+           Grid.Row="6"
+           Grid.Column="0"
+           FontSize="16"
+           FontWeight="Bold"/>
+
+        <DataGrid x:Name="RecentLogsGrid"
+          Grid.Row="7"
+          Grid.Column="0"/>
     </Grid>
 </Window>
